@@ -1,16 +1,16 @@
 use wg_2024::network::NodeId;
 use serde::{Serialize, Deserialize};
 
-// /-------------------.
-// | RRCP Text Request |
-// .-------------------/
+// /--------------.
+// | Text Request |
+// .--------------/
 
 #[derive(Serialize, Deserialize)]
 pub struct TextRequest { }
 
-// /--------------------.
-// | RRCP Text Response |
-// .--------------------/
+// /---------------.
+// | Text Response |
+// .---------------/
 
 pub type RemoteFile = (NodeId, String);
 
@@ -26,16 +26,16 @@ pub struct TextResponse {
     status: TextResponseStatus,
 }
 
-// /----------------------.
-// | RRCP Content Request |
-// .----------------------/
+// /-----------------.
+// | Content Request |
+// .-----------------/
 
 #[derive(Serialize, Deserialize)]
 pub struct ContentRequest(RemoteFile);
 
-// /-----------------------.
-// | RRCP Content Response |
-// .-----------------------/
+// /------------------.
+// | Content Response |
+// .------------------/
 
 #[derive(Serialize, Deserialize)]
 pub struct ContentResponse {
