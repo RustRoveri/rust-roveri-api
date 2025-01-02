@@ -1,5 +1,20 @@
 use wg_2024::network::NodeId;
 use serde::{Serialize, Deserialize};
+use crate::types::ServerType;
+
+// /--------------.
+// | Type Request |
+// .--------------/
+
+#[derive(Serialize, Deserialize)]
+pub struct ServerTypeRequest { }
+
+// /---------------.
+// | Type Response |
+// .---------------/
+
+#[derive(Serialize, Deserialize)]
+pub struct ServerTypeResponse(ServerType);
 
 // /--------------.
 // | Text Request |
