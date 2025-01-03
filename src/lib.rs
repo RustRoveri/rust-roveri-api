@@ -1,11 +1,13 @@
-mod client_command;
-mod server_command;
+mod client;
+mod server;
 mod types;
 mod media;
 mod chat;
+mod rrcp;
+mod rrmp;
 
-pub use client_command::*;
-pub use server_command::*;
+pub use client::*;
+pub use server::*;
 pub use types::*;
 pub use media::*;
 pub use chat::*;
