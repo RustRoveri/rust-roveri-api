@@ -2,6 +2,9 @@ use wg_2024::network::NodeId;
 use serde::{Serialize, Deserialize};
 use crate::types::ServerType;
 
+pub enum Response {
+}
+
 // /--------------.
 // | Type Request |
 // .--------------/
