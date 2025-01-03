@@ -4,7 +4,7 @@ use wg_2024::packet::Packet;
 
 pub enum ClientCommand {
     InsertDrone(NodeId, Sender<Packet>),
-    RemoveDrone(NodeId),
+    AddDrone(NodeId),
     Crash,
 }
 
