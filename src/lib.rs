@@ -1,9 +1,9 @@
-mod client_command;
-mod server_command;
-mod types;
 mod protocol;
+mod client;
+mod server;
+mod types;
 
-pub use client_command::*;
-pub use server_command::*;
 pub use protocol::*;
+pub use client::*;
+pub use server::*;
 pub use types::*;

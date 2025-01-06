@@ -12,3 +12,6 @@ pub enum ServerType {
     ContentMedia,
     Chat,
 }
+
+type MediaAddress = String;
+type UserId = String;

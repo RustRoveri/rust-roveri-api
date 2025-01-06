@@ -1,10 +1,5 @@
-
 use serde::{Serialize, Deserialize};
 use crate::types::ServerType;
-
-type MediaAddress = String;
-type UserId = String;
-type Message = String;
 
 #[derive(Serialize, Deserialize)]
 pub enum Request {
@@ -24,16 +19,44 @@ pub enum Request {
     // .---------------/
     Media(MediaAddress),
 
-    // /-----------------------.
-    // | Communication servers |
-    // .-----------------------/
+    // /--------------.
+    // | Chat servers |
+    // .--------------/
     // (NodeId is found in the routing header)
     Register(UserId),
 
     ClientList,
-    Send(Message),
+    Message(String),
+}
+
+#[derive(Serialize, Deserialize)]
+pub enum RegisterStatus {
+    Success,
+    AlreadyRegistered,
+    NotChatServer,
 }
 
 #[derive(Serialize, Deserialize)]
 pub enum Response {
+    // /-------------.
+    // | All servers |
+    // .-------------/
+    Type(ServerType),
+
+    // /--------------.
+    // | Text servers |
+    // .--------------/
+    MediaList(Vec<String>),
+
+    // /---------------.
+    // | Media servers |
+    // .---------------/
+    Media(Vec<u8>),
+
+    // /--------------.
+    // | Chat servers |
+    // .--------------/
+    Register(RegisterStatus),
+    ClientList(Vec<UserId>),
+    Message(String),
 }
