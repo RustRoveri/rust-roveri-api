@@ -1,3 +1,4 @@
 pub enum ServerCommand {
-    Crash
+    Crash,
+    SetMediaPath(String),
 }
