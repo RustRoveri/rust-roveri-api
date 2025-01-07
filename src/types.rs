@@ -22,4 +22,10 @@ pub enum ContentType {
 }
 
 pub type ContentAddress = (NodeId, String);
+
+pub fn address_to_string(address: ContentAddress) -> String {
+    format!("[{}/{}]", address.0, address.1)
+}
+
 pub type UserId = String;
+
