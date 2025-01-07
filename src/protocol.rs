@@ -36,6 +36,7 @@ pub enum Response {
     // The list of all the text/media files that can be served
     List(Vec<ContentAddress>),
     Content(ContentAddress, ContentType, Vec<u8>),
+    ContentNotFound(ContentAddress),
 
     // /--------------.
     // | Chat servers |
