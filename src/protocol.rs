@@ -26,7 +26,7 @@ pub enum Request {
     Register(UserId),
 
     ClientList,
-    Message(String),
+    Message(UserId, String),
 }
 
 #[derive(Serialize, Deserialize)]
@@ -46,17 +46,17 @@ pub enum Response {
     // /--------------.
     // | Text servers |
     // .--------------/
-    MediaList(Vec<String>),
+    MediaList(Vec<MediaAddress>),
 
     // /---------------.
     // | Media servers |
     // .---------------/
-    Media(Vec<u8>),
+    Media(MediaAddress, Vec<u8>),
 
     // /--------------.
     // | Chat servers |
     // .--------------/
     Register(RegisterStatus),
     ClientList(Vec<UserId>),
-    Message(String),
+    Message(UserId, String),
 }
