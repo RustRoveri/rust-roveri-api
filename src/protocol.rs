@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use crate::{types::ContentType, ContentAddress, UserId};
+use crate::{types::ContentType, ContentId, UserId};
 
 // /------------------------------.
 // | Text servers / media servers |
@@ -10,7 +10,7 @@ pub enum ContentRequest {
     List,
 
     // Returns the text/media file identified by the content address
-    Content(ContentAddress),
+    Content(ContentId),
 }
 
 // /--------------.
@@ -36,9 +36,9 @@ pub enum RegisterStatus {
 #[derive(Serialize, Deserialize)]
 pub enum ContentResponse {
     // The list of all the text/media files that can be served
-    List(Vec<ContentAddress>),
-    Content(ContentAddress, ContentType, Vec<u8>),
-    ContentNotFound(ContentAddress),
+    List(Vec<ContentId>),
+    Content(ContentId, ContentType, Vec<u8>),
+    ContentNotFound(ContentId),
 }
 
 // /--------------.

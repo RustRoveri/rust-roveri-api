@@ -21,5 +21,6 @@ pub enum ContentType {
     Audio,
 }
 
-pub type ContentAddress = String;
+pub type Url = (NodeId, ContentId);
+pub type ContentId = String;
 pub type UserId = String;
