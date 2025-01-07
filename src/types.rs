@@ -1,4 +1,5 @@
 use serde::{Serialize, Deserialize};
+use wg_2024::network::NodeId;
 
 pub type FloodId = u64;
 pub type SourceId = u64;
