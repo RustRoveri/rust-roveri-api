@@ -11,5 +11,5 @@ pub enum ServerCommand {
 }
 
 pub enum ServerEvent {
-    // ...
+    PacketSent(Packet),
 }
