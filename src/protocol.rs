@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use crate::types::ServerType;
+use crate::{types::ServerType, MediaAddress, UserId};
 
 #[derive(Serialize, Deserialize)]
 pub enum Request {
