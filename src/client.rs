@@ -12,4 +12,4 @@ pub enum ClientEvent {
     // ...
 }
 
-type GuiMessage = (NodeId, Vec<u8>);
+pub type GuiMessage = (NodeId, Vec<u8>);
