@@ -24,5 +24,5 @@ pub enum GuiMessage {
 
 pub enum ClientMessage {
     Servers(Vec<NodeId>),
-    Message(Vec<u8>),
+    Message(NodeId, Vec<u8>),
 }
