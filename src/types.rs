@@ -13,5 +13,12 @@ pub enum ServerType {
     Chat,
 }
 
-pub type MediaAddress = String;
+#[derive(Serialize, Deserialize)]
+pub enum ContentType {
+    Text,
+    Image,
+    Audio,
+}
+
+pub type ContentAddress = String;
 pub type UserId = String;

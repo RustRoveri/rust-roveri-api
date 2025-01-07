@@ -1,23 +1,15 @@
 use serde::{Serialize, Deserialize};
-use crate::{types::ServerType, MediaAddress, UserId};
+use crate::{types::ContentType, ContentAddress, UserId};
 
 #[derive(Serialize, Deserialize)]
 pub enum Request {
-    // /-------------.
-    // | All servers |
-    // .-------------/
-    Type,
-
-    // /--------------.
-    // | Text servers |
-    // .--------------/
-    // (NodeId is found in the routing header)
-    MediaList,
-
-    // /---------------.
-    // | Media servers |
-    // .---------------/
-    Media(MediaAddress),
+    // /------------------------------.
+    // | Text servers / media servers |
+    // .------------------------------/
+    // The list of all the text/media files that can be served
+    List,
+    // Returns the text/media file identified by the content address
+    Content(ContentAddress),
 
     // /--------------.
     // | Chat servers |
@@ -38,20 +30,12 @@ pub enum RegisterStatus {
 
 #[derive(Serialize, Deserialize)]
 pub enum Response {
-    // /-------------.
-    // | All servers |
-    // .-------------/
-    Type(ServerType),
-
-    // /--------------.
-    // | Text servers |
-    // .--------------/
-    MediaList(Vec<MediaAddress>),
-
-    // /---------------.
-    // | Media servers |
-    // .---------------/
-    Media(MediaAddress, Vec<u8>),
+    // /------------------------------.
+    // | Text servers / media servers |
+    // .------------------------------/
+    // The list of all the text/media files that can be served
+    List(Vec<ContentAddress>),
+    Content(ContentAddress, ContentType, Vec<u8>),
 
     // /--------------.
     // | Chat servers |
