@@ -12,17 +12,17 @@ pub enum ClientEvent {
     // ...
 }
 
-pub struct GuiMessageAttempt {
-    pub dst: NodeId,
-    pub data: Vec<u8>,
-}
-
-pub enum GuiMessage {
-    GetServers,
-    Message(GuiMessageAttempt),
-}
-
-pub enum ClientMessage {
-    Servers(Vec<NodeId>),
-    Message(NodeId, Vec<u8>),
-}
+//pub struct GuiMessageAttempt {
+//    pub dst: NodeId,
+//    pub data: Vec<u8>,
+//}
+//
+//pub enum GuiMessage {
+//    GetServers,
+//    Message(GuiMessageAttempt),
+//}
+//
+//pub enum ClientMessage {
+//    Servers(Vec<NodeId>),
+//    Message(NodeId, Vec<u8>),
+//}
