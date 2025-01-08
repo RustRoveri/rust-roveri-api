@@ -23,4 +23,5 @@ pub enum ContentType {
 
 pub type ContentId = (NodeId, ContentName);
 pub type ContentName = String;
-pub type UserId = String;
+pub type UserId = (NodeId, UserName);
+pub type UserName = String;
