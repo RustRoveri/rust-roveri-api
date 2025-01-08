@@ -25,7 +25,7 @@ pub enum ChatRequest {
 
 #[derive(Clone, Serialize, Deserialize)]
 pub enum RegisterStatus {
-    Success,
+    Success(UserName),
     AlreadyRegistered,
     NotChatServer,
 }
