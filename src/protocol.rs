@@ -23,12 +23,6 @@ pub enum ChatRequest {
     Message(UserName, String),
 }
 
-#[derive(Clone, Serialize, Deserialize)]
-pub enum RegisterStatus {
-    Success(UserName),
-    AlreadyRegistered(UserName),
-}
-
 // /------------------------------.
 // | Text servers / media servers |
 // .------------------------------/
@@ -46,8 +40,8 @@ pub enum ContentResponse {
 // .--------------/
 #[derive(Clone, Serialize, Deserialize)]
 pub enum ChatResponse {
-    Register(RegisterStatus),
-    ClientList(Vec<UserName>),
+    RegisterSuccess(UserName, Vec<UserName>),
+    RegisterFailure(UserName),
     Message(UserName, String),
     InternalServerError(String),
 }
