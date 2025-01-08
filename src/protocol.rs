@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use crate::{types::ContentType, ContentName, UserId};
+use crate::{types::ContentType, ContentName, UserName};
 
 // /------------------------------.
 // | Text servers / media servers |
@@ -19,8 +19,8 @@ pub enum ContentRequest {
 #[derive(Clone, Serialize, Deserialize)]
 pub enum ChatRequest {
     ClientList,
-    Register(UserId),
-    Message(UserId, String),
+    Register(UserName),
+    Message(UserName, String),
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -47,6 +47,6 @@ pub enum ContentResponse {
 #[derive(Clone, Serialize, Deserialize)]
 pub enum ChatResponse {
     Register(RegisterStatus),
-    ClientList(Vec<UserId>),
-    Message(UserId, String),
+    ClientList(Vec<UserName>),
+    Message(UserName, String),
 }
