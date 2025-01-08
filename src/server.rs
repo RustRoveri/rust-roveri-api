@@ -3,6 +3,8 @@ use std::path::PathBuf;
 use wg_2024::network::NodeId;
 use wg_2024::packet::Packet;
 
+use crate::ServerType;
+
 pub enum ServerCommand {
     AddDrone(NodeId, Sender<Packet>),
     RemoveDrone(NodeId),
@@ -11,5 +13,6 @@ pub enum ServerCommand {
 }
 
 pub enum ServerEvent {
+    UnexpectedCommand(ServerType),
     PacketSent(Packet),
 }
