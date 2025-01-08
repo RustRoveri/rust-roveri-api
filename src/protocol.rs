@@ -4,7 +4,7 @@ use crate::{types::ContentType, ContentId, UserId};
 // /------------------------------.
 // | Text servers / media servers |
 // .------------------------------/
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub enum ContentRequest {
     // The list of all the text/media files that can be served
     List,
@@ -16,14 +16,14 @@ pub enum ContentRequest {
 // /--------------.
 // | Chat servers |
 // .--------------/
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub enum ChatRequest {
     ClientList,
     Register(UserId),
     Message(UserId, String),
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub enum RegisterStatus {
     Success,
     AlreadyRegistered,
@@ -33,7 +33,7 @@ pub enum RegisterStatus {
 // /------------------------------.
 // | Text servers / media servers |
 // .------------------------------/
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub enum ContentResponse {
     // The list of all the text/media files that can be served
     List(Vec<ContentId>),
@@ -44,7 +44,7 @@ pub enum ContentResponse {
 // /--------------.
 // | Chat servers |
 // .--------------/
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub enum ChatResponse {
     Register(RegisterStatus),
     ClientList(Vec<UserId>),
