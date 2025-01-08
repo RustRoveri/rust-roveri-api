@@ -27,7 +27,6 @@ pub enum ChatRequest {
 pub enum RegisterStatus {
     Success(UserName),
     AlreadyRegistered(UserName),
-    NotChatServer,
 }
 
 // /------------------------------.
