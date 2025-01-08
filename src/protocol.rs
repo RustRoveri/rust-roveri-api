@@ -40,6 +40,7 @@ pub enum ContentResponse {
 // .--------------/
 #[derive(Clone, Serialize, Deserialize)]
 pub enum ChatResponse {
+    ClientList(Vec<UserName>),
     RegisterSuccess(UserName, Vec<UserName>),
     RegisterFailure(UserName),
     Message(UserName, String),
