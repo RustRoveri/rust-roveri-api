@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use crate::{types::ContentType, ContentName, UserName};
+use crate::{types::ContentType, ContentName, UserName, Password};
 
 // /------------------------------.
 // | Text servers / media servers |
