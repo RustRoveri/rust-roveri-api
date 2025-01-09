@@ -21,7 +21,7 @@ pub enum ChatRequest {
     ClientList(UserName),
     Register(UserName, Password),
     Login(UserName, Password),
-    Logout(UserName, Password),
+    Logout(UserName),
     Message(UserName, String),
 }
 
