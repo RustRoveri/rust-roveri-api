@@ -18,8 +18,10 @@ pub enum ContentRequest {
 // .--------------/
 #[derive(Clone, Serialize, Deserialize)]
 pub enum ChatRequest {
-    ClientList,
-    Register(UserName),
+    ClientList(UserName),
+    Register(UserName, Password),
+    Login(UserName, Password),
+    Logout(UserName, Password),
     Message(UserName, String),
 }
 
@@ -40,9 +42,14 @@ pub enum ContentResponse {
 // .--------------/
 #[derive(Clone, Serialize, Deserialize)]
 pub enum ChatResponse {
-    ClientList(Vec<UserName>),
-    RegisterSuccess(UserName, Vec<UserName>),
+    // ClientList is also returned by the chat server when a
+    // register or a login occurs successfully
+    ClientList(UserName, Vec<UserName>),
     RegisterFailure(UserName),
+    LoginFailure(UserName),
+    LogoutFailure(UserName),
+    LogoutSuccess(UserName),
     Message(UserName, String),
+    MessageFailure(String),
     InternalServerError(String),
 }

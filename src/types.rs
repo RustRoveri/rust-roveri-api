@@ -25,3 +25,4 @@ pub type ContentId = (NodeId, ContentName);
 pub type ContentName = String;
 pub type UserId = (NodeId, UserName);
 pub type UserName = String;
+pub type Password = String;
