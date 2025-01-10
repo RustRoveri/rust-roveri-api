@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 // /------------------------------.
 // | Text servers / media servers |
 // .------------------------------/
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ContentRequest {
     // The list of all the text/media files that can be served
     List,
@@ -16,7 +16,7 @@ pub enum ContentRequest {
 // /--------------.
 // | Chat servers |
 // .--------------/
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ChatRequest {
     ClientList(UserName),
     Register(UserName, Password),
