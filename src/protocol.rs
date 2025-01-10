@@ -22,7 +22,7 @@ pub enum ChatRequest {
     Register(UserName, Password),
     Login(UserName, Password),
     Logout(UserName),
-    Message(UserName, String),
+    Message(UserName, UserName, String),
 }
 
 // /------------------------------.
