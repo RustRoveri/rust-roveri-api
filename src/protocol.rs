@@ -71,11 +71,17 @@ pub enum ChatResponse {
     // ClientList is also returned by the chat server when a
     // register or a login occurs successfully
     ClientList(UserName, Vec<UserName>),
+
     RegisterFailure(UserName, RegisterError),
     LoginFailure(UserName, LoginError),
     LogoutFailure(UserName, LogoutError),
     LogoutSuccess(UserName),
     Message(UserName, String),
+
+    // If the error is caused by the sender then the sender
+    // username is sent, otherwise we send the username of the
+    // recipient
     MessageFailure(UserName, MessageError),
+
     InternalServerError(String),
 }
