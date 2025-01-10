@@ -1,5 +1,5 @@
-use serde::{Serialize, Deserialize};
-use crate::{types::ContentType, ContentName, UserName, Password};
+use crate::{types::ContentType, ContentName, Password, UserName};
+use serde::{Deserialize, Serialize};
 
 // /------------------------------.
 // | Text servers / media servers |
@@ -40,16 +40,42 @@ pub enum ContentResponse {
 // /--------------.
 // | Chat servers |
 // .--------------/
+#[derive(Deserialize, Serialize, Clone)]
+pub enum RegisterError {
+    AlreadyRegistered,
+}
+
+#[derive(Deserialize, Serialize, Clone)]
+pub enum LoginError {
+    NotRegistered,
+    AlreadyLogged,
+    WrongPassword,
+}
+
+#[derive(Deserialize, Serialize, Clone)]
+pub enum LogoutError {
+    NotRegistered,
+    NotLogged,
+    InvalidNodeId,
+}
+
+#[derive(Deserialize, Serialize, Clone)]
+pub enum MessageError {
+    RecipientNotLogged,
+    RecipientNotRegistered,
+    SenderNotLogged,
+}
+
 #[derive(Clone, Serialize, Deserialize)]
 pub enum ChatResponse {
     // ClientList is also returned by the chat server when a
     // register or a login occurs successfully
     ClientList(UserName, Vec<UserName>),
-    RegisterFailure(UserName, String),
-    LoginFailure(UserName, String),
-    LogoutFailure(UserName, String),
+    RegisterFailure(UserName, RegisterError),
+    LoginFailure(UserName, LoginError),
+    LogoutFailure(UserName, LogoutError),
     LogoutSuccess(UserName),
     Message(UserName, String),
-    MessageFailure(String),
+    MessageFailure(MessageError),
     InternalServerError(String),
 }
