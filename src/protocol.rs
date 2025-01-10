@@ -76,6 +76,6 @@ pub enum ChatResponse {
     LogoutFailure(UserName, LogoutError),
     LogoutSuccess(UserName),
     Message(UserName, String),
-    MessageFailure(MessageError),
+    MessageFailure(UserName, MessageError),
     InternalServerError(String),
 }
