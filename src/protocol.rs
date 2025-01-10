@@ -61,9 +61,9 @@ pub enum LogoutError {
 
 #[derive(Deserialize, Serialize, Clone)]
 pub enum MessageError {
-    RecipientNotLogged,
-    RecipientNotRegistered,
-    SenderNotLogged,
+    RecipientNotLogged(UserName),
+    RecipientNotRegistered(UserName),
+    SenderNotLogged(UserName),
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -77,11 +77,6 @@ pub enum ChatResponse {
     LogoutFailure(UserName, LogoutError),
     LogoutSuccess(UserName),
     Message(UserName, String),
-
-    // If the error is caused by the sender then the sender
-    // username is sent, otherwise we send the username of the
-    // recipient
-    MessageFailure(UserName, MessageError),
-
+    MessageFailure(MessageError),
     InternalServerError(String),
 }
