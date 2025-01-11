@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 // /------------------------------.
 // | Text servers / media servers |
 // .------------------------------/
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ContentRequest {
     // The list of all the text/media files that can be served
     List,
@@ -16,7 +16,7 @@ pub enum ContentRequest {
 // /--------------.
 // | Chat servers |
 // .--------------/
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ChatRequest {
     ClientList(UserName),
     Register(UserName, Password),
@@ -28,7 +28,7 @@ pub enum ChatRequest {
 // /------------------------------.
 // | Text servers / media servers |
 // .------------------------------/
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ContentResponse {
     // The list of all the text/media files that can be served
     List(Vec<ContentName>),
@@ -40,33 +40,33 @@ pub enum ContentResponse {
 // /--------------.
 // | Chat servers |
 // .--------------/
-#[derive(Deserialize, Serialize, Clone)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum RegisterError {
     AlreadyRegistered,
 }
 
-#[derive(Deserialize, Serialize, Clone)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum LoginError {
     NotRegistered,
     AlreadyLogged,
     WrongPassword,
 }
 
-#[derive(Deserialize, Serialize, Clone)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum LogoutError {
     NotRegistered,
     NotLogged,
     InvalidNodeId,
 }
 
-#[derive(Deserialize, Serialize, Clone)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum MessageError {
     RecipientNotLogged(UserName),
     RecipientNotRegistered(UserName),
     SenderNotLogged(UserName),
 }
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ChatResponse {
     // ClientList is also returned by the chat server when a
     // register or a login occurs successfully

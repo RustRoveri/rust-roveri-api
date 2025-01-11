@@ -7,14 +7,14 @@ pub type SessionId = u64;
 pub type FragmentIndex = u64;
 pub type FragmentId = (SessionId, FragmentIndex);
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ServerType {
     ContentText,
     ContentMedia,
     Chat,
 }
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ContentType {
     Text,
     Image,
