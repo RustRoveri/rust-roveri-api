@@ -71,7 +71,7 @@ pub enum ChatResponse {
     // ClientList is also returned by the chat server when a
     // register or a login occurs successfully
     ClientList(UserName, Vec<UserName>),
-    ClientListFailuer(UserName),
+    ClientListFailure(UserName),
 
     RegisterFailure(UserName, RegisterError),
     LoginFailure(UserName, LoginError),
