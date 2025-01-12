@@ -41,6 +41,11 @@ pub enum ContentResponse {
 // | Chat servers |
 // .--------------/
 #[derive(Clone, Debug, Serialize, Deserialize)]
+pub enum ClientListError {
+    NotLogged,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum RegisterError {
     AlreadyRegistered,
 }
@@ -71,12 +76,12 @@ pub enum ChatResponse {
     // ClientList is also returned by the chat server when a
     // register or a login occurs successfully
     ClientList(UserName, Vec<UserName>),
-    ClientListFailure(UserName),
+    ClientListFailure(ClientListError),
 
     RegisterFailure(UserName, RegisterError),
     LoginFailure(UserName, LoginError),
-    LogoutFailure(UserName, LogoutError),
     LogoutSuccess(UserName),
+    LogoutFailure(UserName, LogoutError),
     Message(UserName, String),
     MessageFailure(MessageError),
     InternalServerError(String),
