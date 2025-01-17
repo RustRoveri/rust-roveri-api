@@ -9,7 +9,7 @@ pub enum ClientCommand {
 }
 
 pub enum ClientEvent {
-    // ...
+    PacketSent(Packet),
 }
 
 pub type GuiMessage = (NodeId, Vec<u8>);
