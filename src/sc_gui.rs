@@ -1,12 +1,12 @@
 use wg_2024::network::NodeId;
 
-use crate::DroneImpl;
+use crate::{DroneImpl, ServerType};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum GUIRequest {
     AddDrone(NodeId, Option<DroneImpl>, f32, Vec<NodeId>),
     AddClient(NodeId, Vec<NodeId>),
-    AddServer(NodeId, Vec<NodeId>),
+    AddServer(NodeId, Vec<NodeId>, Option<ServerType>),
     RemoveNode(NodeId),
     AddLink(NodeId, NodeId),
     RemoveLink(NodeId, NodeId),
