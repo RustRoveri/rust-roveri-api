@@ -1,19 +1,8 @@
 use wg_2024::network::NodeId;
 
-#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
-pub enum DroneImpl {
-    CppEnjoyers,
-    BetterCallDrone,
-    RustBusters,
-    LockheedRustin,
-    Rustastic,
-    Rustafarian,
-    Rust,
-    Trust,
-    Rusteze,
-    BagelBomber,
-}
+use crate::DroneImpl;
 
+#[derive(Clone, Debug, PartialEq)]
 pub enum GUIRequest {
     AddDrone(NodeId, Option<DroneImpl>, f32, Vec<NodeId>),
     AddClient(NodeId, Vec<NodeId>),
@@ -24,6 +13,7 @@ pub enum GUIRequest {
     SetPDR(NodeId, f32)
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub enum GUIResponse {
     AddDrone(Result<(NodeId, Option<DroneImpl>, f32, Vec<NodeId>), String>),
     AddClient(Result<(NodeId, Vec<NodeId>), String>),

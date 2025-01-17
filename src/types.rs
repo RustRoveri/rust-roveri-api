@@ -14,11 +14,25 @@ pub enum ServerType {
     Chat,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialOrd, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ContentType {
     Text,
     Image,
     Audio,
+}
+
+#[derive(Clone, Debug, PartialOrd, PartialEq, Eq)]
+pub enum DroneImpl {
+    CppEnjoyers,
+    BetterCallDrone,
+    RustBusters,
+    LockheedRustin,
+    Rustastic,
+    Rustafarian,
+    Rust,
+    Trust,
+    Rusteze,
+    BagelBomber,
 }
 
 pub type ContentId = (NodeId, ContentName);
