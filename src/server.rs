@@ -14,7 +14,7 @@ pub enum ServerCommand {
 pub enum ServerEvent {
     MediaPathError(io::Error),
 
-    //sent by a server when receives a command that cant handle due to his type
+    // Sent by a server after receiving a command that it can't handle due to its type
     UnexpectedCommand,
     PacketSent(Packet),
 }
