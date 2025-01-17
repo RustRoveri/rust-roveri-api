@@ -7,7 +7,7 @@ pub type SessionId = u64;
 pub type FragmentIndex = u64;
 pub type FragmentId = (SessionId, FragmentIndex);
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 pub enum ServerType {
     ContentText,
     ContentMedia,
@@ -21,7 +21,7 @@ pub enum ContentType {
     Audio,
 }
 
-#[derive(Clone, Debug, PartialOrd, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialOrd, PartialEq, Eq)]
 pub enum DroneImpl {
     CppEnjoyers,
     BetterCallDrone,
