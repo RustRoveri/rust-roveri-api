@@ -15,7 +15,7 @@ pub enum ServerType {
 }
 
 impl ServerType {
-    fn to_index(&self) -> usize {
+    pub fn to_index(&self) -> usize {
         match self {
             ServerType::ContentText => 0, 
             ServerType::ContentMedia => 1, 
@@ -47,7 +47,7 @@ pub enum DroneImpl {
 
 impl DroneImpl {
     /// Convert a `DroneImpl` variant to its corresponding index
-    fn to_index(&self) -> usize {
+    pub fn to_index(&self) -> usize {
         match self {
             DroneImpl::CppEnjoyers => 0,
             DroneImpl::BetterCallDrone => 1,
