@@ -14,6 +14,16 @@ pub enum ServerType {
     Chat,
 }
 
+impl ServerType {
+    fn to_index(&self) -> usize {
+        match self {
+            ServerType::ContentText => 0, 
+            ServerType::ContentMedia => 1, 
+            ServerType::Chat => 2
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialOrd, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ContentType {
     Text,
@@ -33,6 +43,24 @@ pub enum DroneImpl {
     Trust,
     Rusteze,
     BagelBomber,
+}
+
+impl DroneImpl {
+    /// Convert a `DroneImpl` variant to its corresponding index
+    fn to_index(&self) -> usize {
+        match self {
+            DroneImpl::CppEnjoyers => 0,
+            DroneImpl::BetterCallDrone => 1,
+            DroneImpl::RustBusters => 2,
+            DroneImpl::LockheedRustin => 3,
+            DroneImpl::Rustastic => 4,
+            DroneImpl::Rustafarian => 5,
+            DroneImpl::Rust => 6,
+            DroneImpl::Trust => 7,
+            DroneImpl::Rusteze => 8,
+            DroneImpl::BagelBomber => 9,
+        }
+    }
 }
 
 pub type ContentId = (NodeId, ContentName);
