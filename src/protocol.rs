@@ -2,19 +2,19 @@ use crate::{types::ContentType, ContentName, Password, UserName};
 use serde::{Deserialize, Serialize};
 
 // /------------------------------.
-// | Text servers / media servers |
+// | Text clients / media clients |
 // .------------------------------/
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ContentRequest {
-    // The list of all the text/media files that can be served
+    // Requests the list of all the text/media files that can be served
     List,
 
-    // Returns the text/media file identified by the content address
+    // Requests the text/media file identified by the content name
     Content(ContentName),
 }
 
 // /--------------.
-// | Chat servers |
+// | Chat clients |
 // .--------------/
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ChatRequest {
