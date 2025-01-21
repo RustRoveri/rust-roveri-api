@@ -9,18 +9,14 @@ pub type FragmentId = (SessionId, FragmentIndex);
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub enum ServerType {
-    ContentText,
-    ContentMedia,
-    Chat,
+    ContentText = 0,
+    ContentMedia = 1,
+    Chat = 2,
 }
 
 impl ServerType {
     pub fn to_index(&self) -> usize {
-        match self {
-            ServerType::ContentText => 0, 
-            ServerType::ContentMedia => 1, 
-            ServerType::Chat => 2
-        }
+        *self as usize
     }
 }
 
@@ -33,32 +29,63 @@ pub enum ContentType {
 
 #[derive(Clone, Copy, Debug, PartialOrd, PartialEq, Eq)]
 pub enum DroneImpl {
-    CppEnjoyers,
-    BetterCallDrone,
-    RustBusters,
-    LockheedRustin,
-    Rustastic,
-    Rustafarian,
-    Rust,
-    Trust,
-    Rusteze,
-    BagelBomber,
+    CppEnjoyers = 0,
+    BetterCallDrone = 1,
+    RustBusters = 2,
+    LockheedRustin = 3,
+    Rustastic = 4,
+    Rustafarian = 5,
+    Rust = 6,
+    Trust = 7,
+    Rusteze = 8,
+    BagelBomber = 9,
 }
 
 impl DroneImpl {
-    /// Convert a `DroneImpl` variant to its corresponding index
-    pub fn to_index(&self) -> usize {
+    pub fn all() -> [DroneImpl; 10] {
+        [
+            DroneImpl::CppEnjoyers,
+            DroneImpl::BetterCallDrone,
+            DroneImpl::RustBusters,
+            DroneImpl::LockheedRustin,
+            DroneImpl::Rustastic,
+            DroneImpl::Rustafarian,
+            DroneImpl::Rust,
+            DroneImpl::Trust,
+            DroneImpl::Rusteze,
+            DroneImpl::BagelBomber,
+        ]
+    }
+    pub fn code(&self) -> usize {
+        *self as usize
+    }
+    pub fn label(&self) -> &'static str {
         match self {
-            DroneImpl::CppEnjoyers => 0,
-            DroneImpl::BetterCallDrone => 1,
-            DroneImpl::RustBusters => 2,
-            DroneImpl::LockheedRustin => 3,
-            DroneImpl::Rustastic => 4,
-            DroneImpl::Rustafarian => 5,
-            DroneImpl::Rust => 6,
-            DroneImpl::Trust => 7,
-            DroneImpl::Rusteze => 8,
-            DroneImpl::BagelBomber => 9,
+            DroneImpl::CppEnjoyers => "CppEnjoyers",
+            DroneImpl::BetterCallDrone => "BetterCallDrone",
+            DroneImpl::RustBusters => "RustBusters",
+            DroneImpl::LockheedRustin => "LockheedRustin",
+            DroneImpl::Rustastic => "Rustastic",
+            DroneImpl::Rustafarian => "Rustafarian",
+            DroneImpl::Rust => "Rust",
+            DroneImpl::Trust => "Trust",
+            DroneImpl::Rusteze => "Rusteze",
+            DroneImpl::BagelBomber => "BagelBomber",
+        }
+    }
+    pub fn from_code(code: u8) -> Option<DroneImpl> {
+        match code {
+            0 => Some(DroneImpl::CppEnjoyers),
+            1 => Some(DroneImpl::BetterCallDrone),
+            2 => Some(DroneImpl::RustBusters),
+            3 => Some(DroneImpl::LockheedRustin),
+            4 => Some(DroneImpl::Rustastic),
+            5 => Some(DroneImpl::Rustafarian),
+            6 => Some(DroneImpl::Rust),
+            7 => Some(DroneImpl::Trust),
+            8 => Some(DroneImpl::Rusteze),
+            9 => Some(DroneImpl::BagelBomber),
+            _ => None,
         }
     }
 }
@@ -68,3 +95,7 @@ pub type ContentName = String;
 pub type UserId = (NodeId, UserName);
 pub type UserName = String;
 pub type Password = String;
+
+pub const MAX_NODES: usize = 256;
+pub const MAX_IMPL: usize = 10;
+pub const MAX_SERVER_TYPES: usize = 3;
