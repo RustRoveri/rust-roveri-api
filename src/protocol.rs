@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 // /---------.
 // | Request |
 // .---------/
+#[derive(Serialize, Deserialize)]
 pub enum Request {
     Content(ContentRequest),
     Chat(ChatRequest),
@@ -12,6 +13,7 @@ pub enum Request {
 // /----------.
 // | Response |
 // .----------/
+#[derive(Serialize, Deserialize)]
 pub enum Response {
     Content(ContentResponse),
     Chat(ChatResponse),
