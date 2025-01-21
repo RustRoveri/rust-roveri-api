@@ -1,9 +1,18 @@
 use crate::{types::ContentType, ContentName, Password, UserName};
 use serde::{Deserialize, Serialize};
 
-// /------------------------------.
-// | Text clients / media clients |
-// .------------------------------/
+// /---------------.
+// | Magic numbers |
+// .---------------/
+// This values are inserted at the end of a content/chat request/response
+// in order to indicate the type of the message, both the client and the
+// server must use it
+pub const CONTENT_MAGIC: u8 = 45;
+pub const CHAT_MAGIC: u8 = 46;
+
+// /--------------------.
+// | Text/media clients |
+// .--------------------/
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum ContentRequest {
     // Requests the list of all the text/media files that can be served
@@ -11,6 +20,18 @@ pub enum ContentRequest {
 
     // Requests the text/media file identified by the content name
     Content(ContentName),
+}
+
+// /--------------------------.
+// | Text/media media servers |
+// .--------------------------/
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub enum ContentResponse {
+    // The list of all the text/media files that can be served
+    List(Vec<ContentName>),
+    Content(ContentName, ContentType, Vec<u8>),
+    ContentNotFound(ContentName),
+    InternalServerError(String),
 }
 
 // /--------------.
@@ -23,18 +44,6 @@ pub enum ChatRequest {
     Login(UserName, Password),
     Logout(UserName),
     Message(UserName, UserName, String),
-}
-
-// /------------------------------.
-// | Text servers / media servers |
-// .------------------------------/
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub enum ContentResponse {
-    // The list of all the text/media files that can be served
-    List(Vec<ContentName>),
-    Content(ContentName, ContentType, Vec<u8>),
-    ContentNotFound(ContentName),
-    InternalServerError(String),
 }
 
 // /--------------.
