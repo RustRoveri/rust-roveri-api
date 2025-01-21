@@ -1,4 +1,4 @@
-use serde::{Serialize, Deserialize};
+use serde::{Deserialize, Serialize};
 use wg_2024::network::NodeId;
 
 pub type FloodId = u64;
@@ -56,9 +56,11 @@ impl DroneImpl {
             DroneImpl::BagelBomber,
         ]
     }
+
     pub fn code(&self) -> usize {
         *self as usize
     }
+
     pub fn label(&self) -> &'static str {
         match self {
             DroneImpl::CppEnjoyers => "CppEnjoyers",
@@ -73,6 +75,7 @@ impl DroneImpl {
             DroneImpl::BagelBomber => "BagelBomber",
         }
     }
+
     pub fn from_code(code: u8) -> Option<DroneImpl> {
         match code {
             0 => Some(DroneImpl::CppEnjoyers),
