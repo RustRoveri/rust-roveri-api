@@ -1,7 +1,7 @@
+use crate::ServerType;
 use crossbeam_channel::Sender;
 use wg_2024::network::NodeId;
 use wg_2024::packet::Packet;
-use crate::ServerType;
 
 pub enum ClientCommand {
     AddDrone(NodeId, Sender<Packet>),
@@ -16,11 +16,11 @@ pub enum ClientEvent {
 pub type GuiMessage = (NodeId, Vec<u8>);
 
 pub enum GuiRequest {
-    Message(NodeId, Vec<u8>),
+    Message { dst: NodeId, data: Vec<u8> },
     Servers,
 }
 
 pub enum GuiResponse {
-    Message(NodeId, Vec<u8>),
+    Message { src: NodeId, data: Vec<u8> },
     Servers(Vec<(NodeId, ServerType)>),
 }
