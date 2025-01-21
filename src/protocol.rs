@@ -1,14 +1,21 @@
 use crate::{types::ContentType, ContentName, Password, UserName};
 use serde::{Deserialize, Serialize};
 
-// /---------------.
-// | Magic numbers |
-// .---------------/
-// This values are inserted at the end of a content/chat request/response
-// in order to indicate the type of the message, both the client and the
-// server must use it
-pub const CONTENT_MAGIC: u8 = 45;
-pub const CHAT_MAGIC: u8 = 46;
+// /---------.
+// | Request |
+// .---------/
+pub enum Request {
+    Content(ContentRequest),
+    Chat(ChatRequest),
+}
+
+// /----------.
+// | Response |
+// .----------/
+pub enum Response {
+    Content(ContentResponse),
+    Chat(ChatResponse),
+}
 
 // /--------------------.
 // | Text/media clients |
