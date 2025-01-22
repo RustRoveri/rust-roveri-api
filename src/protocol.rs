@@ -1,4 +1,4 @@
-use crate::{types::ContentType, ContentName, Password, UserName};
+use crate::{types::ContentType, ContentName, Password, ServerType, UserName};
 use serde::{Deserialize, Serialize};
 
 // /---------.
@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 pub enum Request {
     Content(ContentRequest),
     Chat(ChatRequest),
+    ServerType,
 }
 
 // /----------.
@@ -17,6 +18,7 @@ pub enum Request {
 pub enum Response {
     Content(ContentResponse),
     Chat(ChatResponse),
+    ServerType(ServerType),
 }
 
 // /--------------------.
