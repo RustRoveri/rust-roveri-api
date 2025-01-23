@@ -13,14 +13,14 @@ pub enum ClientEvent {
     PacketSent(Packet),
 }
 
-//pub type GuiMessage = (NodeId, Vec<u8>);
+pub type GuiMessage = (NodeId, Vec<u8>);
 
-pub enum GuiClientRequest {
-    Message { dst: NodeId, data: Vec<u8> },
-    ServerTypes,
-}
-
-pub enum GuiClientResponse {
-    Message { src: NodeId, data: Vec<u8> },
-    ServerTypes(Vec<(NodeId, ServerType)>),
-}
+//pub enum GuiClientRequest {
+//    Message { dst: NodeId, data: Vec<u8> },
+//    ServerTypes,
+//}
+//
+//pub enum GuiClientResponse {
+//    Message { src: NodeId, data: Vec<u8> },
+//    ServerTypes(Vec<(NodeId, ServerType)>),
+//}
