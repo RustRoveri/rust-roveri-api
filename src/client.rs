@@ -15,12 +15,12 @@ pub enum ClientEvent {
 
 //pub type GuiMessage = (NodeId, Vec<u8>);
 
-pub enum ClientRequest {
+pub enum GuiClientRequest {
     Message { dst: NodeId, data: Vec<u8> },
     ServerTypes,
 }
 
-pub enum ClientResponse {
+pub enum GuiClientResponse {
     Message { src: NodeId, data: Vec<u8> },
     ServerTypes(Vec<(NodeId, ServerType)>),
 }
