@@ -15,6 +15,10 @@ pub enum ClientEvent {
 
 pub type GuiMessage = (NodeId, Vec<u8>);
 
+pub trait ClientGui {
+    fn ui(&mut self, ctx: &egui::Context, ui: &mut egui::Ui);
+}
+
 //pub enum GuiClientRequest {
 //    Message { dst: NodeId, data: Vec<u8> },
 //    ServerTypes,
