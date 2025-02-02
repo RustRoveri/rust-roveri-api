@@ -1,6 +1,7 @@
+use crossbeam_channel::{Receiver, Sender};
 use wg_2024::network::NodeId;
 
-use crate::{ClientType, DroneImpl, ServerType};
+use crate::{ClientType, DroneImpl, GuiMessage, ServerType};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum GUIRequest {
@@ -13,10 +14,10 @@ pub enum GUIRequest {
     SetPDR(NodeId, f32)
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug)]
 pub enum GUIResponse {
     AddDrone(Result<(NodeId, DroneImpl, f32, Vec<NodeId>), String>),
-    AddClient(Result<(NodeId, Vec<NodeId>, ClientType), String>),
+    AddClient(Result<(NodeId, Vec<NodeId>, ClientType, Sender<GuiMessage>, Receiver<GuiMessage>), String>),
     AddServer(Result<(NodeId, Vec<NodeId>, ServerType), String>),
     RemoveNode(Result<NodeId, String>),
     AddLink(Result<(NodeId, NodeId), String>),
