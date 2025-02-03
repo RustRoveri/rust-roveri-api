@@ -19,12 +19,12 @@ pub trait ClientGui {
     fn ui(&mut self, ctx: &egui::Context, ui: &mut egui::Ui);
 }
 
-//pub enum GuiClientRequest {
-//    Message { dst: NodeId, data: Vec<u8> },
-//    ServerTypes,
-//}
-//
-//pub enum GuiClientResponse {
-//    Message { src: NodeId, data: Vec<u8> },
-//    ServerTypes(Vec<(NodeId, ServerType)>),
-//}
+pub enum GuiClientMessage {
+    Message { dst: NodeId, data: Vec<u8> },
+    ServerTypes,
+}
+
+pub enum ClientGuiMessage {
+    Message { src: NodeId, data: Vec<u8> },
+    ServerTypes(Vec<(NodeId, ServerType)>),
+}
