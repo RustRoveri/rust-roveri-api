@@ -23,5 +23,6 @@ pub enum GUIResponse {
     RemoveNode(Result<NodeId, String>),
     AddLink(Result<(NodeId, NodeId), String>),
     RemoveLink(Result<(NodeId, NodeId), String>),
-    SetPDR(Result<(NodeId, f32), String>)
+    SetPDR(Result<(NodeId, f32), String>),
+    SetMediaPath(Result<NodeId, String>)
 }
