@@ -111,6 +111,6 @@ pub type UserId = (NodeId, UserName);
 pub type UserName = String;
 pub type Password = String;
 
-pub const MAX_NODES: usize = 256;
+pub const MAX_NODES: usize = NodeId::MAX as usize;
 pub const MAX_IMPL: usize = 10;
 pub const MAX_SERVER_TYPES: usize = 3;
