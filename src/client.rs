@@ -27,4 +27,5 @@ pub enum GuiClientMessage {
 pub enum ClientGuiMessage {
     Message { src: NodeId, data: Vec<u8> },
     ServerTypes(Vec<(NodeId, ServerType)>),
+    Error(String),
 }
