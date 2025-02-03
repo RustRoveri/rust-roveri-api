@@ -10,6 +10,8 @@ pub enum ClientCommand {
 }
 
 pub enum ClientEvent {
+    DroneLimitReached,
+    NoDroneWithId(NodeId),
     PacketSent(Packet),
 }
 
