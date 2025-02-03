@@ -1,4 +1,3 @@
-use crate::ServerType;
 use crossbeam_channel::Sender;
 use wg_2024::network::NodeId;
 use wg_2024::packet::Packet;
@@ -20,11 +19,11 @@ pub trait ClientGui {
 
 pub enum GuiClientMessage {
     Message { dst: NodeId, data: Vec<u8> },
-    ServerTypes,
+    Servers,
 }
 
 pub enum ClientGuiMessage {
     Message { src: NodeId, data: Vec<u8> },
-    ServerTypes(Vec<(NodeId, ServerType)>),
+    Servers(Vec<NodeId>),
     Error(String),
 }
