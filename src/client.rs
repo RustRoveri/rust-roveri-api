@@ -13,8 +13,6 @@ pub enum ClientEvent {
     PacketSent(Packet),
 }
 
-pub type GuiMessage = (NodeId, Vec<u8>);
-
 pub trait ClientGui {
     fn ui(&mut self, ctx: &egui::Context, ui: &mut egui::Ui);
 }
