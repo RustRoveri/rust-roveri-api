@@ -11,7 +11,8 @@ pub enum GUIRequest {
     RemoveNode(NodeId),
     AddLink(NodeId, NodeId),
     RemoveLink(NodeId, NodeId),
-    SetPDR(NodeId, f32)
+    SetPDR(NodeId, f32),
+    SetMediaPath(NodeId, String)
 }
 
 #[derive(Clone, Debug)]
