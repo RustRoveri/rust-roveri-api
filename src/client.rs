@@ -19,11 +19,9 @@ pub trait ClientGui {
 
 pub enum GuiClientMessage {
     Message { dst: NodeId, data: Vec<u8> },
-    Servers,
 }
 
 pub enum ClientGuiMessage {
     Message { src: NodeId, data: Vec<u8> },
-    Servers(Vec<NodeId>),
-    Error(String),
+    DestinationIsClient,
 }
