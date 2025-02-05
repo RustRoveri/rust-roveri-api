@@ -24,4 +24,5 @@ pub enum GuiClientMessage {
 pub enum ClientGuiMessage {
     Message { src: NodeId, data: Vec<u8> },
     DestinationIsClient,
+    DestinationNotFound,
 }
