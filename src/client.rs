@@ -19,6 +19,7 @@ pub trait ClientGui {
 
 pub enum GuiClientMessage {
     Message { dst: NodeId, data: Vec<u8> },
+    CancelRequest,
 }
 
 pub enum ClientGuiMessage {
