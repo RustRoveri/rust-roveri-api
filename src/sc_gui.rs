@@ -18,7 +18,7 @@ pub enum GUIRequest {
 #[derive(Clone, Debug)]
 pub enum GUIResponse {
     AddDrone(Result<(NodeId, DroneImpl, f32, Vec<NodeId>), String>),
-    AddClient(Result<(NodeId, Vec<NodeId>, ClientType, Sender<ClientGuiMessage>, Receiver<GuiClientMessage>), String>),
+    AddClient(Result<(NodeId, Vec<NodeId>, ClientType, Sender<GuiClientMessage>, Receiver<ClientGuiMessage>), String>),
     AddServer(Result<(NodeId, Vec<NodeId>, ServerType), String>),
     RemoveNode(Result<NodeId, String>),
     AddLink(Result<(NodeId, NodeId), String>),
