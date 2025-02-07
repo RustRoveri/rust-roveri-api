@@ -162,12 +162,12 @@ impl DroneImpl {
 /// Enumerates the possible types of nodes in the network simulation.
 #[derive(Clone, Debug)]
 pub enum NodeType {
-    /// Node is a Drone.
-    Drone,
-    /// Node is a Client.
-    Client,
-    /// Node is a Server.
-    Server,
+    /// Node is a Drone; stores its implementation.
+    Drone(DroneImpl),
+    /// Node is a Client; stores its type.
+    Client(ClientType),
+    /// Node is a Server; stores its type.
+    Server(ServerType),
     /// Node is not in the network topology.
     None,
 }
@@ -175,9 +175,9 @@ pub enum NodeType {
 impl PartialEq for NodeType {
     fn eq(&self, other: &Self) -> bool {
         match self {
-            Self::Drone => matches!(other, Self::Drone),
-            Self::Client => matches!(other, Self::Client),
-            Self::Server => matches!(other, Self::Server),
+            Self::Drone(_) => matches!(other, Self::Drone(_)),
+            Self::Client(_) => matches!(other, Self::Client(_)),
+            Self::Server(_) => matches!(other, Self::Server(_)),
             Self::None => matches!(other, Self::None),
         }
     }
