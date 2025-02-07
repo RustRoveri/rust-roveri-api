@@ -1,5 +1,8 @@
+use crossbeam_channel::Sender;
 use serde::{Deserialize, Serialize};
-use wg_2024::network::NodeId;
+use wg_2024::{controller::DroneCommand, network::NodeId};
+
+use crate::{ClientCommand, ServerCommand};
 
 pub type FloodId = u64;
 pub type SourceId = u64;
@@ -153,5 +156,50 @@ impl DroneImpl {
             9 => Some(DroneImpl::BagelBomber),
             _ => None,
         }
+    }
+}
+
+/// Enumerates the possible types of nodes in the network simulation.
+#[derive(Clone, Debug)]
+pub enum NodeType {
+    /// Node is a Drone.
+    Drone,
+    /// Node is a Client.
+    Client,
+    /// Node is a Server.
+    Server,
+    /// Node is not in the network topology.
+    None,
+}
+
+impl PartialEq for NodeType {
+    fn eq(&self, other: &Self) -> bool {
+        match self {
+            NodeType::Drone => matches!(other, NodeType::Drone),
+            NodeType::Client => matches!(other, NodeType::Client),
+            NodeType::Server => matches!(other, NodeType::Server),
+            NodeType::None => matches!(other, NodeType::None),
+        }
+    }
+}
+
+/// Represents the possible commands that the SC can execute. 
+/// Each variant carries a sender for the corresponding node type.
+pub enum Command {
+    /// From SC to a drones.    
+    /// `Sender<DroneCommand>` is the sender channel used by the SC.
+    DroneCommand(Sender<DroneCommand>),
+    /// From SC to clients.    
+    /// `Sender<ClientCommand>` is the sender channel used by the SC.
+    ClientCommand(Sender<ClientCommand>),
+    /// From SC to servers.   
+    /// `Sender<ServerCommand>` is the sender channel used by the SC.
+    ServerCommand(Sender<ServerCommand>),
+    None,
+}
+
+impl Default for Command {
+    fn default() -> Self {
+        Self::None
     }
 }

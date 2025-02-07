@@ -1,7 +1,10 @@
-use crossbeam_channel::{Receiver, Sender};
-use wg_2024::{controller::DroneEvent, network::NodeId};
+use std::process::Command;
 
-use crate::{ClientEvent, ClientGuiMessage, ClientType, DroneImpl, GuiClientMessage, ServerEvent, ServerType};
+use crossbeam_channel::{Receiver, Sender};
+use fixedbitset::FixedBitSet;
+use wg_2024::{controller::DroneEvent, network::NodeId, packet::{NodeType, Packet}};
+
+use crate::{ClientEvent, ClientGuiMessage, ClientType, DroneImpl, GuiClientMessage, ServerEvent, ServerType, MAX_CLIENT_TYPES, MAX_IMPL, MAX_NODES, MAX_SERVER_TYPES};
 
 
 /// A request from the main GUI to the simulation controller.
@@ -118,7 +121,10 @@ pub enum GUIResponse {
 }
 
 
-/// Stores the receiving and sending channels for `DroneEvent` messages.
+/// Stores the receiving and sending channels for `DroneEvent` messages.   
+/// 
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
+/// datas between the network initializer and the SC.
 pub struct DroneChannels {
     /// Channel receiver for `DroneEvent` messages coming in from the drone logic.
     pub rx: Receiver<DroneEvent>,
@@ -127,7 +133,10 @@ pub struct DroneChannels {
     pub sx: Sender<DroneEvent>,
 }
 
-/// Stores the receiving and sending channels for `ClientEvent` messages.
+/// Stores the receiving and sending channels for `ClientEvent` messages.   
+/// 
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
+/// datas between the network initializer and the SC.
 pub struct ClientChannels {
     /// Channel receiver for `ClientEvent` messages from the client logic.
     pub rx: Receiver<ClientEvent>,
@@ -136,7 +145,10 @@ pub struct ClientChannels {
     pub sx: Sender<ClientEvent>,
 }
 
-/// Stores the receiving and sending channels for `ServerEvent` messages.
+/// Stores the receiving and sending channels for `ServerEvent` messages.   
+/// 
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
+/// datas between the network initializer and the SC.
 pub struct ServerChannels {
     /// Channel receiver for `ServerEvent` messages from the server logic.
     pub rx: Receiver<ServerEvent>,
@@ -145,11 +157,39 @@ pub struct ServerChannels {
     pub sx: Sender<ServerEvent>,
 }
 
-/// Stores the channels that connect the main GUI with the simulation controller.
+/// Stores the channels that connect the main GUI with the simulation controller.   
+/// 
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
+/// datas between the network initializer and the SC.
 pub struct GUIChannels {
     /// Channel receiver for [`GUIRequest`] messages sent by the GUI.
     pub rx_request: Receiver<GUIRequest>,
 
     /// Channel sender for [`GUIResponse`] messages back to the GUI.
     pub sx_response: Sender<GUIResponse>,
+}
+
+/// Stores initial data structures for the simulation, including the topology,
+/// command senders, and the packet send map.   
+/// 
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
+/// datas between the network initializer and the SC.
+pub struct InitData {
+    /// Array where each entry corresponds to a node ID and contains `(NodeType, FixedBitSet)`
+    /// representing the node's type and adjacency set.
+    pub topology: [(NodeType, FixedBitSet); MAX_NODES],
+    /// Array representing the command channels for each node.
+    pub senders: [Command; MAX_NODES],
+    /// Array for storing the packet sending channels for each node.
+    pub packet_send_map: [Option<Sender<Packet>>; MAX_NODES],
+}
+
+/// Stores initial distribution of each node type, updated corresponding to the configuration file. 
+/// 
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
+/// datas between the network initializer and the SC.
+pub struct Distros {
+    pub drones: [(usize, DroneImpl); MAX_IMPL], 
+    pub clients: [(usize, ClientType); MAX_CLIENT_TYPES], 
+    pub servers: [(usize, ServerType); MAX_SERVER_TYPES]
 }
