@@ -235,17 +235,17 @@ impl InitData {
 ///
 /// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
 pub struct Distros {
-    pub drones: [(usize, DroneImpl); MAX_IMPL],
-    pub clients: [(usize, ClientType); MAX_CLIENT_TYPES],
-    pub servers: [(usize, ServerType); MAX_SERVER_TYPES],
+    pub drones: [usize; MAX_IMPL],
+    pub clients: [usize; MAX_CLIENT_TYPES],
+    pub servers: [usize; MAX_SERVER_TYPES],
 }
 
 impl Distros {
     /// Default, and only, constructor.
     pub fn new(
-        drones: [(usize, DroneImpl); MAX_IMPL],
-        clients: [(usize, ClientType); MAX_CLIENT_TYPES],
-        servers: [(usize, ServerType); MAX_SERVER_TYPES],
+        drones: [usize; MAX_IMPL],
+        clients: [usize; MAX_CLIENT_TYPES],
+        servers: [usize; MAX_SERVER_TYPES],
     ) -> Self {
         Self {
             drones,
