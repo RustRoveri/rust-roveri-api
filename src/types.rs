@@ -21,14 +21,31 @@ pub enum ClientType {
 }
 
 impl ClientType {
-    pub fn to_index(&self) -> usize {
+    pub fn to_code(&self) -> usize {
         *self as usize
+    }
+
+    pub fn from_code(code: usize) -> Option<Self> {
+        match code {
+            0 => Some(Self::Browser),
+            1 => Some(Self::Chat),
+            _ => None
+        }
     }
 }
 
 impl ServerType {
-    pub fn to_index(&self) -> usize {
+    pub fn to_code(&self) -> usize {
         *self as usize
+    }
+
+    pub fn from_code(code: usize) -> Option<Self> {
+        match code {
+            0 => Some(Self::ContentMedia), 
+            1 => Some(Self::ContentText), 
+            2 => Some(Self::Chat),
+            _ => None
+        }
     }
 }
 
@@ -69,10 +86,6 @@ impl DroneImpl {
         ]
     }
 
-    pub fn code(&self) -> usize {
-        *self as usize
-    }
-
     pub fn label(&self) -> &'static str {
         match self {
             DroneImpl::CppEnjoyers => "CppEnjoyers",
@@ -88,7 +101,11 @@ impl DroneImpl {
         }
     }
 
-    pub fn from_code(code: u8) -> Option<DroneImpl> {
+    pub fn to_code(&self) -> usize {
+        *self as usize
+    }
+
+    pub fn from_code(code: usize) -> Option<Self> {
         match code {
             0 => Some(DroneImpl::CppEnjoyers),
             1 => Some(DroneImpl::BetterCallDrone),
@@ -111,7 +128,11 @@ pub type UserId = (NodeId, UserName);
 pub type UserName = String;
 pub type Password = String;
 
-pub const MAX_NODES: usize = NodeId::MAX as usize;
+/// 254 (Network and broadcast addresses cannot be used)
+pub const MAX_NODES: usize = NodeId::MAX.saturating_sub(1) as usize;
+/// 10
 pub const MAX_IMPL: usize = 10;
+/// 3
 pub const MAX_SERVER_TYPES: usize = 3;
+/// 2
 pub const MAX_CLIENT_TYPES: usize = 2;
