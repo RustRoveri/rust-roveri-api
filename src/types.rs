@@ -37,7 +37,7 @@ pub enum ContentType {
 pub enum ServerType {
     ContentMedia = 0,
     ContentText = 1,
-    Chat = 2
+    Chat = 2,
 }
 
 impl ServerType {
@@ -63,7 +63,7 @@ impl ServerType {
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub enum ClientType {
     Browser = 0,
-    Chat = 1
+    Chat = 1,
 }
 
 impl ClientType {
@@ -96,23 +96,23 @@ pub enum DroneImpl {
     Rust = 6,
     Trust = 7,
     Rusteze = 8,
-    BagelBomber = 9
+    BagelBomber = 9,
 }
 
 impl DroneImpl {
     /// Returns an array with all possible drone implementations.
-    pub fn all() -> [DroneImpl; 10] {
+    pub fn all() -> [Self; 10] {
         [
-            DroneImpl::CppEnjoyers,
-            DroneImpl::BetterCallDrone,
-            DroneImpl::RustBusters,
-            DroneImpl::LockheedRustin,
-            DroneImpl::Rustastic,
-            DroneImpl::Rustafarian,
-            DroneImpl::Rust,
-            DroneImpl::Trust,
-            DroneImpl::Rusteze,
-            DroneImpl::BagelBomber,
+            Self::CppEnjoyers,
+            Self::BetterCallDrone,
+            Self::RustBusters,
+            Self::LockheedRustin,
+            Self::Rustastic,
+            Self::Rustafarian,
+            Self::Rust,
+            Self::Trust,
+            Self::Rusteze,
+            Self::BagelBomber,
         ]
     }
 
@@ -121,16 +121,16 @@ impl DroneImpl {
     /// Useful for displaying the variant in a GUI or logs.
     pub fn label(&self) -> &'static str {
         match self {
-            DroneImpl::CppEnjoyers => "CppEnjoyers",
-            DroneImpl::BetterCallDrone => "BetterCallDrone",
-            DroneImpl::RustBusters => "RustBusters",
-            DroneImpl::LockheedRustin => "LockheedRustin",
-            DroneImpl::Rustastic => "Rustastic",
-            DroneImpl::Rustafarian => "Rustafarian",
-            DroneImpl::Rust => "Rust",
-            DroneImpl::Trust => "Trust",
-            DroneImpl::Rusteze => "Rusteze",
-            DroneImpl::BagelBomber => "BagelBomber",
+            Self::CppEnjoyers => "CppEnjoyers",
+            Self::BetterCallDrone => "BetterCallDrone",
+            Self::RustBusters => "RustBusters",
+            Self::LockheedRustin => "LockheedRustin",
+            Self::Rustastic => "Rustastic",
+            Self::Rustafarian => "Rustafarian",
+            Self::Rust => "Rust",
+            Self::Trust => "Trust",
+            Self::Rusteze => "Rusteze",
+            Self::BagelBomber => "BagelBomber",
         }
     }
 
@@ -144,16 +144,16 @@ impl DroneImpl {
     /// Returns `None` if `code` does not map to any known variant.
     pub fn from_code(code: usize) -> Option<Self> {
         match code {
-            0 => Some(DroneImpl::CppEnjoyers),
-            1 => Some(DroneImpl::BetterCallDrone),
-            2 => Some(DroneImpl::RustBusters),
-            3 => Some(DroneImpl::LockheedRustin),
-            4 => Some(DroneImpl::Rustastic),
-            5 => Some(DroneImpl::Rustafarian),
-            6 => Some(DroneImpl::Rust),
-            7 => Some(DroneImpl::Trust),
-            8 => Some(DroneImpl::Rusteze),
-            9 => Some(DroneImpl::BagelBomber),
+            0 => Some(Self::CppEnjoyers),
+            1 => Some(Self::BetterCallDrone),
+            2 => Some(Self::RustBusters),
+            3 => Some(Self::LockheedRustin),
+            4 => Some(Self::Rustastic),
+            5 => Some(Self::Rustafarian),
+            6 => Some(Self::Rust),
+            7 => Some(Self::Trust),
+            8 => Some(Self::Rusteze),
+            9 => Some(Self::BagelBomber),
             _ => None,
         }
     }
@@ -175,16 +175,17 @@ pub enum NodeType {
 impl PartialEq for NodeType {
     fn eq(&self, other: &Self) -> bool {
         match self {
-            NodeType::Drone => matches!(other, NodeType::Drone),
-            NodeType::Client => matches!(other, NodeType::Client),
-            NodeType::Server => matches!(other, NodeType::Server),
-            NodeType::None => matches!(other, NodeType::None),
+            Self::Drone => matches!(other, Self::Drone),
+            Self::Client => matches!(other, Self::Client),
+            Self::Server => matches!(other, Self::Server),
+            Self::None => matches!(other, Self::None),
         }
     }
 }
 
-/// Represents the possible commands that the SC can execute. 
+/// Represents the possible commands that the SC can execute.
 /// Each variant carries a sender for the corresponding node type.
+#[derive(Clone, Debug)]
 pub enum Command {
     /// From SC to a drones.    
     /// `Sender<DroneCommand>` is the sender channel used by the SC.

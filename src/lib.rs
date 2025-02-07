@@ -1,11 +1,11 @@
-mod protocol;
 mod client;
+mod protocol;
+mod sc_gui;
 mod server;
 mod types;
-mod sc_gui;
 
-pub use protocol::*;
 pub use client::*;
+pub use protocol::*;
+pub use sc_gui::*;
 pub use server::*;
 pub use types::*;
-pub use sc_gui::*;

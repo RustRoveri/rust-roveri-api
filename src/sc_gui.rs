@@ -1,11 +1,11 @@
-use std::process::Command;
-
 use crossbeam_channel::{Receiver, Sender};
 use fixedbitset::FixedBitSet;
-use wg_2024::{controller::DroneEvent, network::NodeId, packet::{NodeType, Packet}};
+use wg_2024::{controller::DroneEvent, network::NodeId, packet::Packet};
 
-use crate::{ClientEvent, ClientGuiMessage, ClientType, DroneImpl, GuiClientMessage, ServerEvent, ServerType, MAX_CLIENT_TYPES, MAX_IMPL, MAX_NODES, MAX_SERVER_TYPES};
-
+use crate::{
+    ClientEvent, ClientGuiMessage, ClientType, Command, DroneImpl, GuiClientMessage, NodeType,
+    ServerEvent, ServerType, MAX_CLIENT_TYPES, MAX_IMPL, MAX_NODES, MAX_SERVER_TYPES,
+};
 
 /// A request from the main GUI to the simulation controller.
 ///
@@ -80,12 +80,23 @@ pub enum GUIResponse {
     /// indicates the client was created, with the given ID, neighbors, type, and channels to comunicate with   
     /// its GUI, respectively.
     /// - `Err(String)` indicates the client would break some network topology constraints.
-    AddClient(Result<(NodeId, Vec<NodeId>, ClientType, Sender<GuiClientMessage>, Receiver<ClientGuiMessage>), String>),
+    AddClient(
+        Result<
+            (
+                NodeId,
+                Vec<NodeId>,
+                ClientType,
+                Sender<GuiClientMessage>,
+                Receiver<ClientGuiMessage>,
+            ),
+            String,
+        >,
+    ),
 
     /// Result of creating a server node.
     ///
     /// - `Ok((NodeId, Vec<NodeId>, ServerType))` indicates the server was created, with the given ID,  
-    /// neighbors, and type, respectively. 
+    /// neighbors, and type, respectively.
     /// - `Err(String)` indicates the server would break some network topology constraints.
     AddServer(Result<(NodeId, Vec<NodeId>, ServerType), String>),
 
@@ -97,13 +108,13 @@ pub enum GUIResponse {
 
     /// Result of adding a link (edge) between nodes.
     ///
-    /// - `Ok((NodeId, NodeId))` indicates success. 
+    /// - `Ok((NodeId, NodeId))` indicates success.
     /// - `Err(String)` indicates the link would break some network topology constraints.
     AddLink(Result<(NodeId, NodeId), String>),
 
     /// Result of removing a link (edge) between nodes.
     ///
-    /// - `Ok((NodeId, NodeId))` indicates success. 
+    /// - `Ok((NodeId, NodeId))` indicates success.
     /// - `Err(String)` indicates removing the link would break some network topology constraints.
     RemoveLink(Result<(NodeId, NodeId), String>),
 
@@ -115,65 +126,86 @@ pub enum GUIResponse {
 
     /// Result of setting a server node’s media path.
     ///
-    /// - `Ok(NodeId)` indicates success. 
+    /// - `Ok(NodeId)` indicates success.
     /// - `Err(String)` indicates `NodeId` is not the id of a server.
     SetMediaPath(Result<NodeId, String>),
 }
 
-
 /// Stores the receiving and sending channels for `DroneEvent` messages.   
-/// 
-/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
-/// datas between the network initializer and the SC.
+///
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
 pub struct DroneChannels {
     /// Channel receiver for `DroneEvent` messages coming in from the drone logic.
     pub rx: Receiver<DroneEvent>,
-
     /// Channel sender for `DroneEvent` messages going out to the drone logic.
     pub sx: Sender<DroneEvent>,
 }
 
+impl DroneChannels {
+    /// Default, and only, constructor.
+    pub fn new(rx: Receiver<DroneEvent>, sx: Sender<DroneEvent>) -> Self {
+        Self { rx, sx }
+    }
+}
+
 /// Stores the receiving and sending channels for `ClientEvent` messages.   
-/// 
-/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
-/// datas between the network initializer and the SC.
+///
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
 pub struct ClientChannels {
     /// Channel receiver for `ClientEvent` messages from the client logic.
     pub rx: Receiver<ClientEvent>,
-
     /// Channel sender for `ClientEvent` messages going to the client logic.
     pub sx: Sender<ClientEvent>,
 }
 
+impl ClientChannels {
+    /// Default, and only, constructor.
+    pub fn new(rx: Receiver<ClientEvent>, sx: Sender<ClientEvent>) -> Self {
+        Self { rx, sx }
+    }
+}
+
 /// Stores the receiving and sending channels for `ServerEvent` messages.   
-/// 
-/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
-/// datas between the network initializer and the SC.
+///
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
 pub struct ServerChannels {
     /// Channel receiver for `ServerEvent` messages from the server logic.
     pub rx: Receiver<ServerEvent>,
-
     /// Channel sender for `ServerEvent` messages going to the server logic.
     pub sx: Sender<ServerEvent>,
 }
 
+impl ServerChannels {
+    /// Default, and only, constructor.
+    pub fn new(rx: Receiver<ServerEvent>, sx: Sender<ServerEvent>) -> Self {
+        Self { rx, sx }
+    }
+}
+
 /// Stores the channels that connect the main GUI with the simulation controller.   
-/// 
-/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
-/// datas between the network initializer and the SC.
+///
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
 pub struct GUIChannels {
     /// Channel receiver for [`GUIRequest`] messages sent by the GUI.
     pub rx_request: Receiver<GUIRequest>,
-
     /// Channel sender for [`GUIResponse`] messages back to the GUI.
     pub sx_response: Sender<GUIResponse>,
 }
 
+impl GUIChannels {
+    /// Default, and only, constructor.
+    pub fn new(rx_request: Receiver<GUIRequest>, sx_response: Sender<GUIResponse>) -> Self {
+        Self {
+            rx_request,
+            sx_response,
+        }
+    }
+}
+
 /// Stores initial data structures for the simulation, including the topology,
 /// command senders, and the packet send map.   
-/// 
-/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
-/// datas between the network initializer and the SC.
+///
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
 pub struct InitData {
     /// Array where each entry corresponds to a node ID and contains `(NodeType, FixedBitSet)`
     /// representing the node's type and adjacency set.
@@ -184,12 +216,41 @@ pub struct InitData {
     pub packet_send_map: [Option<Sender<Packet>>; MAX_NODES],
 }
 
-/// Stores initial distribution of each node type, updated corresponding to the configuration file. 
-/// 
-/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer used for passing   
-/// datas between the network initializer and the SC.
+impl InitData {
+    /// Default, and only, constructor.
+    pub fn new(
+        topology: [(NodeType, FixedBitSet); MAX_NODES],
+        senders: [Command; MAX_NODES],
+        packet_send_map: [Option<Sender<Packet>>; MAX_NODES],
+    ) -> Self {
+        Self {
+            topology,
+            senders,
+            packet_send_map,
+        }
+    }
+}
+
+/// Stores initial distribution of each node type, updated corresponding to the configuration file.
+///
+/// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
 pub struct Distros {
-    pub drones: [(usize, DroneImpl); MAX_IMPL], 
-    pub clients: [(usize, ClientType); MAX_CLIENT_TYPES], 
-    pub servers: [(usize, ServerType); MAX_SERVER_TYPES]
+    pub drones: [(usize, DroneImpl); MAX_IMPL],
+    pub clients: [(usize, ClientType); MAX_CLIENT_TYPES],
+    pub servers: [(usize, ServerType); MAX_SERVER_TYPES],
+}
+
+impl Distros {
+    /// Default, and only, constructor.
+    pub fn new(
+        drones: [(usize, DroneImpl); MAX_IMPL],
+        clients: [(usize, ClientType); MAX_CLIENT_TYPES],
+        servers: [(usize, ServerType); MAX_SERVER_TYPES],
+    ) -> Self {
+        Self {
+            drones,
+            clients,
+            servers,
+        }
+    }
 }
