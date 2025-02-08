@@ -134,6 +134,7 @@ pub enum GUIResponse {
 /// Stores the receiving and sending channels for `DroneEvent` messages.   
 ///
 /// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
+#[derive(Clone, Debug)]
 pub struct DroneChannels {
     /// Channel receiver for `DroneEvent` messages coming in from the drone logic.
     pub rx: Receiver<DroneEvent>,
@@ -151,6 +152,7 @@ impl DroneChannels {
 /// Stores the receiving and sending channels for `ClientEvent` messages.   
 ///
 /// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
+#[derive(Clone, Debug)]
 pub struct ClientChannels {
     /// Channel receiver for `ClientEvent` messages from the client logic.
     pub rx: Receiver<ClientEvent>,
@@ -168,6 +170,7 @@ impl ClientChannels {
 /// Stores the receiving and sending channels for `ServerEvent` messages.   
 ///
 /// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
+#[derive(Clone, Debug)]
 pub struct ServerChannels {
     /// Channel receiver for `ServerEvent` messages from the server logic.
     pub rx: Receiver<ServerEvent>,
@@ -185,6 +188,7 @@ impl ServerChannels {
 /// Stores the channels that connect the main GUI with the simulation controller.   
 ///
 /// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
+#[derive(Clone, Debug)]
 pub struct GUIChannels {
     /// Channel receiver for [`GUIRequest`] messages sent by the GUI.
     pub rx_request: Receiver<GUIRequest>,
@@ -206,6 +210,7 @@ impl GUIChannels {
 /// command senders, and the packet send map.   
 ///
 /// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
+#[derive(Clone, Debug)]
 pub struct InitData {
     /// Array where each entry corresponds to a node ID and contains `(NodeType, FixedBitSet)`
     /// representing the node's type and adjacency set.
@@ -234,6 +239,7 @@ impl InitData {
 /// Stores initial distribution of each node type, updated corresponding to the configuration file.
 ///
 /// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
+#[derive(Clone, Debug)]
 pub struct Distros {
     pub drones: [usize; MAX_IMPL],
     pub clients: [usize; MAX_CLIENT_TYPES],
