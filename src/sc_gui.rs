@@ -59,7 +59,7 @@ pub enum GUIRequest {
     /// - `String` is the new media path to set.
     SetMediaPath(NodeId, String),
 
-    Reset,
+    // Reset,
 
     // Requests to disable the sc to print the debug-infos of the activity of nodes.
     DisableDebugInfo, 
