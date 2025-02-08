@@ -58,6 +58,12 @@ pub enum GUIRequest {
     /// - `NodeId` is the server’s ID.
     /// - `String` is the new media path to set.
     SetMediaPath(NodeId, String),
+
+    // Requests to disable the sc to print the debug-infos of the activity of nodes.
+    DisableDebugInfo, 
+
+    // Requests to enable the sc to print the debug-infos of the activity of nodes.
+    EnableDebugInfo
 }
 
 /// A response from the simulation controller back to the main GUI.
