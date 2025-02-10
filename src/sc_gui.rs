@@ -222,7 +222,17 @@ pub struct GUIChannels {
     /// Channel receiver for [`GUIResponse`] messages sent by the SC.
     pub rx_response: Receiver<GUIResponse>, 
     /// Channel sender for [`GUIRequest`] messages to the SC.
-    pub sc_request: Sender<GUIRequest>
+    pub sx_request: Sender<GUIRequest>
+}
+
+impl GUIChannels {
+    /// Default, and only, constructor.
+    pub fn new(rx_response: Receiver<GUIResponse>, sx_request: Sender<GUIRequest>) -> Self {
+        Self {
+            rx_response, 
+            sx_request
+        }
+    }
 }
 
 /// Stores initial data structures for the simulation, including the topology,
