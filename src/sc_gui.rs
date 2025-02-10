@@ -197,14 +197,14 @@ impl ServerChannels {
 ///
 /// It's aim is to reduce the no. of parameters passed to the SC by the network initializer.
 #[derive(Clone, Debug)]
-pub struct GUIChannels {
+pub struct SCChannels {
     /// Channel receiver for [`GUIRequest`] messages sent by the GUI.
     pub rx_request: Receiver<GUIRequest>,
     /// Channel sender for [`GUIResponse`] messages back to the GUI.
     pub sx_response: Sender<GUIResponse>,
 }
 
-impl GUIChannels {
+impl SCChannels {
     /// Default, and only, constructor.
     pub fn new(rx_request: Receiver<GUIRequest>, sx_response: Sender<GUIResponse>) -> Self {
         Self {
@@ -212,6 +212,17 @@ impl GUIChannels {
             sx_response,
         }
     }
+}
+
+/// Stores the channels that connect the main GUI with the simulation controller.   
+///
+/// It's aim is to reduce the no. of parameters passed to the GUI by the network initializer.
+#[derive(Clone, Debug)]
+pub struct GUIChannels {
+    /// Channel receiver for [`GUIResponse`] messages sent by the SC.
+    pub rx_response: Receiver<GUIResponse>, 
+    /// Channel sender for [`GUIRequest`] messages to the SC.
+    pub sc_request: Sender<GUIRequest>
 }
 
 /// Stores initial data structures for the simulation, including the topology,
